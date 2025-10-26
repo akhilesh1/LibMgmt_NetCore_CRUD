@@ -1,0 +1,42 @@
+﻿@using LibMgmt.Models
+@model List<Book>
+@{
+    ViewData["Title"] = "Books List";
+}
+
+<h2>Books List</h2>
+
+<div>
+    <a asp-action="Create" title="+Add new Book" class="btn btn-primary">+Add new Book</a>
+</div>
+<div>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+
+                <th>Title</th>
+                <th>Author</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.Description</td>
+                    <td>
+                        <span class="d-flex gap-2">
+                            <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+                        <form asp-action="Delete"  asp-route-id="@book.Id" method="post">
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete!')" type="submit">Delete</button>
+                        </form>
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
